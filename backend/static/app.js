@@ -128,7 +128,6 @@ const ARCHETYPES = Object.fromEntries(SEED_CONFIG.map(s => [s.id, s.label]));
 // New state for Single Path
 let activeArchetype = null;
 let activeChips = new Set();
-let hasViewedProject = false;
 let isProjectMode = false;
 let currentProjectSlug = null;
 
@@ -161,19 +160,8 @@ async function init() {
     // Initialize Branding & UI FIRST (White labeling requirement)
     applyBranding();
 
-    // Check if we should show instructions (Versioned for v13)
-    // DISABLED FOR LEAHY per user request
-    const isLeahy = CLIENT_CONFIG.projectSlug === 'leahy';
-    if (isLeahy) {
-        document.getElementById('instructions-overlay')?.classList.add('hidden');
+    if (CLIENT_CONFIG.projectSlug === 'leahy') {
         document.getElementById('analysis-sidebar')?.classList.add('hidden');
-    } else {
-        const lastShown = localStorage.getItem('instructionsShown_v13');
-        if (!lastShown) {
-            document.getElementById('instructions-overlay')?.classList.remove('hidden');
-        } else {
-            document.getElementById('instructions-overlay')?.classList.add('hidden');
-        }
     }
 
     // Load initial seeds if nothing's happening
@@ -240,17 +228,6 @@ async function init() {
         }
     } catch (e) {
         console.error("Vision metadata recovery failed", e);
-    }
-}
-
-window.closeInstructions = function () {
-    const overlay = document.getElementById('instructions-overlay');
-    if (overlay) {
-        overlay.style.opacity = '0';
-        setTimeout(() => {
-            overlay.classList.add('hidden');
-            localStorage.setItem('instructionsShown_v13', 'true');
-        }, 400);
     }
 }
 
@@ -1206,7 +1183,6 @@ window.enterProjectMode = async function (slug) {
     if (!slug) return;
     isProjectMode = true;
     currentProjectSlug = slug;
-    hasViewedProject = true;
 
 
     currentResults = [];
@@ -1223,7 +1199,6 @@ window.enterProjectMode = async function (slug) {
     } catch (err) { console.error("Error fetching project metadata:", err); }
 
     await performSearch('', '');
-    updateVisionMeter();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (lightbox) lightbox.classList.add('hidden');
 }
@@ -1323,7 +1298,6 @@ async function calculateLiveAnalysis(overrideImages = null) {
 
             // Global update for brief
             window.currentVisionAnalysis = analysis;
-            updateVisionMeter();
 
         } catch (err) {
             console.warn("Analysis failed:", err);
@@ -1342,7 +1316,6 @@ function handleArchetypeClick(label) {
     }
     renderSmartChips();
     performSearch();
-    updateVisionMeter();
 }
 
 function renderSmartChips() {
@@ -1362,42 +1335,7 @@ window.toggleChip = function (chip) {
     else activeChips.add(chip);
     renderSmartChips();
     performSearch();
-    updateVisionMeter();
 };
-
-function updateVisionMeter() {
-    const scoreEl = document.getElementById('vision-score');
-    const fillEl = document.getElementById('vision-meter-fill');
-    if (!scoreEl || !fillEl) return;
-
-    let score = 0;
-    if (activeArchetype) score += 20;
-    score += Math.min(visionBoard.length * 15, 60);
-    if (hasViewedProject) score += 20;
-
-    score = Math.min(score, 100);
-    scoreEl.textContent = `${score}%`;
-    fillEl.style.width = `${score}%`;
-
-    // Stages
-    fillEl.classList.remove('low', 'mid', 'high');
-    if (score >= 90) fillEl.classList.add('high');
-    else if (score >= 40) fillEl.classList.add('mid');
-    else fillEl.classList.add('low');
-
-    // Finalize button state
-    const finalizeBtn = document.getElementById('finalize-vision-trigger');
-    if (finalizeBtn) {
-        if (score >= 100) {
-            finalizeBtn.classList.add('active');
-            finalizeBtn.disabled = false;
-        } else {
-            finalizeBtn.classList.remove('active');
-            // User requested to FIX it, but original code might have allowed it earlier?
-            // "Finalize Brief once again connected to user's clicks"
-        }
-    }
-}
 
 
 

@@ -131,7 +131,7 @@ body {
 
 /* Search Section (New Centered Container) */
 .search-section {
-    padding: 8rem 2rem 5rem 2rem;
+    padding: 6rem 2rem 4rem 2rem;
     /* Much more breathing room */
     display: flex;
     flex-direction: column;
@@ -140,11 +140,24 @@ body {
     background: transparent;
 }
 
+.search-intro {
+    max-width: 640px;
+    margin: 0 0 1.5rem 0;
+    text-align: center;
+    font-family: var(--brand-font-primary);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.92);
+    letter-spacing: 0.01em;
+}
+
 /* Search Bar */
 .search-bar {
     display: flex;
     gap: 8px;
     flex: 1;
+    width: 100%;
     max-width: 720px;
     background: #ffffff;
     padding: 8px;
@@ -1836,143 +1849,6 @@ textarea:focus {
     }
 }
 
-/* Instructions Overlay (Frosted Glass) */
-.instructions-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(8, 29, 52, 0.4);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2000;
-    transition: opacity 0.4s ease;
-}
-
-.instructions-overlay.hidden {
-    opacity: 0;
-    pointer-events: none;
-}
-
-.frosted-glass-box {
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 3rem;
-    border-radius: 32px;
-    max-width: 600px;
-    width: 90%;
-    text-align: center;
-    box-shadow: 0 32px 64px -12px rgba(8, 29, 52, 0.15);
-    position: relative;
-    animation: overlaySlideUp 0.6s cubic-bezier(0.2, 0, 0.2, 1);
-}
-
-@keyframes overlaySlideUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.close-overlay-btn {
-    position: absolute;
-    top: 24px;
-    right: 24px;
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    color: #9ca3af;
-    cursor: pointer;
-    transition: color 0.2s;
-}
-
-.close-overlay-btn:hover {
-    color: var(--brand-color-primary);
-}
-
-.frosted-glass-box h2 {
-    font-size: 2.5rem;
-    font-family: var(--brand-font-primary);
-    margin-bottom: var(--space-md);
-    color: var(--brand-color-primary);
-    /* Dark Blue */
-}
-
-.frosted-glass-box .subtitle {
-    font-size: 1.125rem;
-    color: var(--text-secondary);
-    /* Dark Gray */
-    margin-bottom: var(--space-xl);
-    line-height: 1.6;
-}
-
-.instruction-steps {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    text-align: left;
-    margin-bottom: 2.5rem;
-}
-
-.step {
-    display: flex;
-    gap: 1.25rem;
-    align-items: flex-start;
-}
-
-.step-num {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    font-size: 0.875rem;
-    color: var(--brand-color-accent);
-    background: rgba(16, 185, 129, 0.1);
-    padding: 4px 8px;
-    border-radius: 6px;
-}
-
-.step-text h6 {
-    margin: 0 0 2px 0;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #111;
-}
-
-.step-text p {
-    margin: 0;
-    font-size: 0.875rem;
-    color: #6b7280;
-}
-
-.get-started-btn {
-    background: var(--brand-color-primary);
-    color: white;
-    border: none;
-    padding: var(--space-md) var(--space-xl);
-    font-size: 1.125rem;
-    font-weight: 600;
-    border-radius: var(--radius-full);
-    cursor: pointer;
-    transition: var(--transition-base);
-    box-shadow: var(--shadow-md);
-    margin-top: var(--space-lg);
-}
-
-.get-started-btn:hover {
-    background: var(--accent);
-    /* Green */
-    transform: translateY(-2px);
-    box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.4);
-}
-
 /* Premium Icon Buttons */
 .icon-btn {
     width: 36px;
@@ -2135,61 +2011,6 @@ textarea:focus {
 .remove-btn svg {
     width: 18px;
     height: 18px;
-}
-
-/* --- Vision Strength Meter --- */
-.vision-meter-wrapper {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.meter-track {
-    height: 12px;
-    background: #e5e7eb;
-    border-radius: 6px;
-    overflow: hidden;
-    position: relative;
-    border: 1px solid rgba(8, 29, 52, 0.05);
-}
-
-.meter-fill {
-    height: 100%;
-    width: 0%;
-    transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.8s ease;
-    background-color: #9ca3af;
-    /* Default Gray */
-}
-
-/* Color Stages */
-.meter-fill.low {
-    background-color: #3b82f6;
-}
-
-/* Blue */
-.meter-fill.mid {
-    background-color: #a855f7;
-}
-
-/* Purple */
-.meter-fill.high {
-    background-color: #d4af37;
-}
-
-/* Gold/Green-ish */
-
-.meter-label {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #4b5563;
-    padding-bottom: 12px;
-    /* More room above meter */
 }
 
 .finalize-btn {
