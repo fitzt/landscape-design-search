@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="page-title">Brand Name | Portfolio Search</title>
     <meta id="meta-description" name="description" content="Semantic search for your portfolio">
-    <link rel="stylesheet" href="styles.css?v=17.0">
+    <link rel="stylesheet" href="styles.css?v=18.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -43,6 +43,19 @@
                     placeholder="Search for a feature or select an archetype to start..." autofocus>
                 <button id="searchBtn">Search</button>
             </div>
+            <div class="search-examples" aria-label="Example searches">
+                <span class="search-examples-label">Try:</span>
+                <button type="button" class="search-example-chip" data-query="bluestone patio with fire pit">bluestone patio with fire pit</button>
+                <button type="button" class="search-example-chip" data-query="poolside patio with loungers">poolside patio with loungers</button>
+                <button type="button" class="search-example-chip" data-query="private backyard with arborvitae hedge">private backyard with arborvitae hedge</button>
+                <button type="button" class="search-example-chip" data-query="nighttime landscape lighting">nighttime landscape lighting</button>
+            </div>
+            <p class="search-examples-hint">
+                You can also try single-word mood/style searches such as
+                <button type="button" class="search-example-inline" data-query="serene">"serene"</button>
+                or
+                <button type="button" class="search-example-inline" data-query="inviting">"inviting"</button>.
+            </p>
         </div>
 
         <!-- Main Layout with Sidebar -->
@@ -288,8 +301,8 @@
     <div id="version-badge"
         style="position:fixed; bottom:10px; right:10px; background:rgba(0,0,0,0.8); color: #00ff9d; padding: 5px 10px; border-radius: 4px; z-index: 9999; font-family: monospace; font-weight: bold;">
         Version 2.0| OBJECT INTELLIGENCE</div>
-    <script type="module" src="app.js?v=17.0"></script>
-    <link rel="stylesheet" href="styles.css?v=17.0">
+    <script type="module" src="app.js?v=18.0"></script>
+    <link rel="stylesheet" href="styles.css?v=18.0">
     <div id="toast" class="toast">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path

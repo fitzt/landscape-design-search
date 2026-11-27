@@ -255,6 +255,14 @@ if (searchInput) {
     searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
     searchInput.addEventListener('search', (e) => { if (searchInput.value === '') performSearch(); });
 }
+document.querySelectorAll('.search-example-chip, .search-example-inline').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const query = btn.dataset.query;
+        if (!query || !searchInput) return;
+        searchInput.value = query;
+        performSearch(query);
+    });
+});
 if (folderFilter) folderFilter.addEventListener('change', performSearch);
 
 if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
